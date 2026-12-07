@@ -3,9 +3,14 @@
    photos and where enquiries are sent. Nothing else needs touching.
    ========================================================= */
 const CONFIG = {
-  // Paste the Google Apps Script "Web app" URL here (see README.md).
-  // While empty, enquiries are kept in this browser only and the client
-  // is sent to WhatsApp instead.
+  // Where enquiries are saved. Uses the Google Form linked to the bookings sheet.
+  // Each field is the form's "entry.NNN" id for that question.
+  googleForm: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSdUWTtwYAXVXaNvgi65BY9bgbBK3_28p-yvxoGde5HdSXcsJA/formResponse",
+    fields: { name: "", phone: "", location: "", eventDate: "", details: "" },
+  },
+
+  // Alternative: a Google Apps Script web-app URL (see google-sheet/Code.gs). Leave empty to use the form.
   sheetEndpoint: "",
 
   // Quick-enquiry pop-up: appears once, a few seconds after someone opens the site.
@@ -287,11 +292,45 @@ function waMessage(p) {
   ].filter((x) => x !== null).join("\n");
 }
 
+function formReady() {
+  const f = CONFIG.googleForm;
+  return !!(f && f.action && Object.values(f.fields).every(Boolean));
+}
+function canSave() { return formReady() || !!CONFIG.sheetEndpoint; }
+
+function detailsText(p) {
+  return [
+    `Ref: ${p.ref}`,
+    p.package && `Package: ${p.package}`,
+    p.occasion && `Occasion: ${p.occasion}`,
+    p.people && `People: ${p.people}`,
+    p.readyBy && `Ready by: ${p.readyBy}`,
+    p.locationType && `Location type: ${p.locationType}`,
+    p.addons && `Add-ons: ${p.addons}`,
+    p.estimate && `Estimate: ${p.estimate}`,
+    p.contactPref && `Prefers: ${p.contactPref}`,
+    p.notes && `Notes: ${p.notes}`,
+  ].filter(Boolean).join("\n");
+}
+
 async function sendToSheet(payload) {
-  if (!CONFIG.sheetEndpoint) throw new Error("No sheet endpoint configured");
-  // Apps Script web apps do not return CORS headers, so the request is
-  // sent as a "simple" form post (no-cors). The script still receives it.
-  await fetch(CONFIG.sheetEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+  // Google does not return CORS headers, so these are "simple" form posts (no-cors).
+  if (formReady()) {
+    const f = CONFIG.googleForm.fields;
+    const body = new URLSearchParams();
+    body.append(f.name, payload.name);
+    body.append(f.phone, payload.phone);
+    body.append(f.location, payload.address || "");
+    body.append(f.eventDate, payload.eventDate ? fmtDate(payload.eventDate) : "");
+    body.append(f.details, detailsText(payload));
+    await fetch(CONFIG.googleForm.action, { method: "POST", mode: "no-cors", body });
+    return;
+  }
+  if (CONFIG.sheetEndpoint) {
+    await fetch(CONFIG.sheetEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+    return;
+  }
+  throw new Error("No Google Form or sheet endpoint configured");
 }
 
 form.addEventListener("submit", async (e) => {
@@ -472,7 +511,7 @@ function wireLeadPopup() {
 
     $("#leadDoneName").textContent = name.split(" ")[0];
     $("#leadWa").href = waLink(`Hi Tanya, I'm ${name} from ${loc}. I'd like to know about makeup for an upcoming event.`);
-    if (!CONFIG.sheetEndpoint) {
+    if (!canSave()) {
       // Not connected to the sheet yet: make WhatsApp the main step so the lead still reaches Tanya.
       $("#leadDone .lead__dek").textContent = "Tap below to send your details to Tanya on WhatsApp. It's already written for you.";
       const wa = $("#leadWa"), toForm = $("#leadToForm");
