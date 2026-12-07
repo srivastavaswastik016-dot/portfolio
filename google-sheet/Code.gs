@@ -11,6 +11,14 @@
 
 const SHEET_NAME = 'Enquiries';
 
+// The spreadsheet enquiries go into. Leave '' if this script was created from
+// inside the sheet (Extensions → Apps Script); then it uses that sheet.
+const SPREADSHEET_ID = '13kBZY7vvE_mWkd-fP0Mor0z6xRrJCd0O1qcf7pzFEq8';
+
+function book_() {
+  return SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActive();
+}
+
 // Optional: get an email for every new enquiry. Leave '' to turn off.
 const NOTIFY_EMAIL = '';
 
@@ -62,7 +70,7 @@ function doPost(e) {
         to: NOTIFY_EMAIL,
         subject: 'New booking enquiry · ' + p.name + ' · ' + p.eventDate,
         body: COLUMNS.slice(1, 15).map(([h, fn]) => h + ': ' + (fn(p) || '—')).join('\n') +
-              '\n\nOpen sheet: ' + SpreadsheetApp.getActive().getUrl(),
+              '\n\nOpen sheet: ' + book_().getUrl(),
       });
     }
     return ok_('saved');
@@ -71,13 +79,18 @@ function doPost(e) {
   }
 }
 
+// Run this once from the editor (select "authorize" and press Run) to grant access.
+function authorize() {
+  Logger.log('Connected to: ' + book_().getName());
+}
+
 // Visiting the web-app URL in a browser shows this, handy to check the deployment.
 function doGet() {
   return ok_('Booking endpoint is live.');
 }
 
 function getSheet_() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = book_();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) sh = ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) setup_(sh);

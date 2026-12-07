@@ -13,7 +13,7 @@ google-sheet/Code.gs  script that writes enquiries into the Google Sheet
 
 ## 1. Connect the Google Sheet (about 5 minutes)
 
-1. Create a new Google Sheet, for example "Bookings".
+1. Use the "Tanya Srivastava · Booking Enquiries" sheet (its ID is already in `Code.gs`), or create a new one and set `SPREADSHEET_ID` to its ID.
 2. Go to **Extensions → Apps Script**. Delete what's there and paste in `google-sheet/Code.gs`.
    - If you want an email for every enquiry, put your address in `NOTIFY_EMAIL`.
 3. Click **Deploy → New deployment**. Choose the type **Web app**, then set:
