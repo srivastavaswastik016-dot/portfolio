@@ -8,6 +8,9 @@ const CONFIG = {
   // is sent to WhatsApp instead.
   sheetEndpoint: "",
 
+  // Quick-enquiry pop-up: appears once, a few seconds after someone opens the site.
+  leadPopup: { enabled: true, delaySeconds: 4, snoozeDays: 2 },
+
   whatsapp: "917428765482", // country code + number, no "+" or spaces
   instagram: "https://www.instagram.com/makeupartist_tanya028/", // leave empty to hide
 
@@ -301,6 +304,7 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   if (d.honeypot) return; // bot
+  markLeadDone();
 
   const payload = {
     ref: makeRef(),
@@ -377,7 +381,8 @@ function wireChrome() {
   const bar = $(".bar");
   const cover = $(".cover");
   const cta = $(".sticky-cta");
-  new IntersectionObserver(([en]) => bar.classList.toggle("is-solid", !en.isIntersecting), { rootMargin: "-70px 0px 0px 0px" }).observe(cover);
+  const solid = () => bar.classList.toggle("is-solid", window.scrollY > 8);
+  window.addEventListener("scroll", solid, { passive: true }); solid();
   // hide the mobile "Reserve" bar on the cover (it has its own button) and inside the form
   const seen = new Map();
   const ctaIO = new IntersectionObserver((ents) => {
@@ -400,10 +405,94 @@ function wireChrome() {
   $("#season").textContent = (m >= 9 || m <= 1) ? `Wedding Season ${m >= 9 ? now.getFullYear() + "–" + String(now.getFullYear() + 1).slice(2) : now.getFullYear()}` : `The ${now.toLocaleString("en", { month: "long" })} Issue`;
 }
 
+/* ---------- Quick-enquiry pop-up ---------- */
+const LEAD_DONE = "ts_lead_done", LEAD_SNOOZE = "ts_lead_snooze";
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+function markLeadDone() { store.set(LEAD_DONE, "1"); }
+
+function wireLeadPopup() {
+  const cfg = CONFIG.leadPopup || {};
+  const box = $("#lead"), lf = $("#leadForm");
+  if (!box || !cfg.enabled) return;
+  let lastFocus = null;
+
+  const open = () => {
+    if (!box.hidden || !$("#lightbox").hidden) return;
+    if (form.contains(document.activeElement)) return; // already filling the booking form
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("#leadName").focus({ preventScroll: true }), 300);
+  };
+  const close = (snooze = true) => {
+    if (snooze) store.set(LEAD_SNOOZE, String(Date.now()));
+    box.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => { box.hidden = true; }, 300);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+
+  box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("[data-lead-close]")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) close(); });
+  $("#leadPhone").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
+
+  lf.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const fd = new FormData(lf);
+    if (fd.get("website")) return close(false);
+    const name = (fd.get("name") || "").trim();
+    const phone = (fd.get("phone") || "").replace(/\D/g, "");
+    const loc = (fd.get("location") || "").trim();
+    const err = name.length < 2 ? "Please tell us your name."
+      : !/^[6-9]\d{9}$/.test(phone) ? "Please enter a 10-digit mobile number."
+      : loc.length < 2 ? "Please add your area or city." : "";
+    $("#leadError").textContent = err;
+    if (err) return;
+
+    const btn = lf.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Sending…";
+    const payload = {
+      ref: "LD-" + makeRef().slice(3),
+      submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      name, phone: "+91 " + phone, contactPref: "WhatsApp",
+      occasion: "", package: "Quick enquiry (pop-up)", people: "", eventDate: "", readyBy: "",
+      locationType: "", address: loc, addons: "", estimate: "",
+      notes: "Left details in the pop-up. Call back to ask about the date and package.",
+      page: location.href.split("#")[0],
+    };
+    try { await sendToSheet(payload); } catch (err) { console.warn("[lead] Not saved to sheet:", err.message); }
+    markLeadDone();
+
+    // carry the details into the booking form so they don't type them twice
+    $("#name").value = name; $("#phone").value = phone;
+    if (!$("#address").value) $("#address").value = loc;
+    update();
+
+    $("#leadDoneName").textContent = name.split(" ")[0];
+    $("#leadWa").href = waLink(`Hi Tanya, I'm ${name} from ${loc}. I'd like to know about makeup for an upcoming event.`);
+    if (!CONFIG.sheetEndpoint) {
+      // Not connected to the sheet yet: make WhatsApp the main step so the lead still reaches Tanya.
+      $("#leadDone .lead__dek").textContent = "Tap below to send your details to Tanya on WhatsApp. It's already written for you.";
+      const wa = $("#leadWa"), toForm = $("#leadToForm");
+      wa.className = "lead__submit"; wa.textContent = "Send on WhatsApp"; wa.style.textAlign = "center"; wa.style.textDecoration = "none";
+      toForm.className = "lead__skip"; toForm.parentNode.appendChild(toForm);
+    }
+    lf.hidden = true; $("#leadDone").hidden = false;
+  });
+  $("#leadToForm").addEventListener("click", () => { close(false); $("#reserve").scrollIntoView({ behavior: "smooth" }); });
+
+  const snoozedAt = Number(store.get(LEAD_SNOOZE) || 0);
+  const snoozed = Date.now() - snoozedAt < (cfg.snoozeDays || 2) * 864e5;
+  if (!store.get(LEAD_DONE) && !snoozed && !location.hash) setTimeout(open, (cfg.delaySeconds || 4) * 1000);
+}
+
 renderPackages();
 renderGallery();
 wireForm();
 wireChrome();
+wireLeadPopup();
 
 const pre = new URLSearchParams(location.search).get("package");
 if (pre) choosePackage(pre, false);

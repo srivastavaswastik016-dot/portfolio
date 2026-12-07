@@ -45,6 +45,7 @@ Everything is in the `CONFIG` block at the top of `script.js`:
 - **addons**, **extraGuestRate**, **earlyStart** fee.
 - **bookedDates**: dates you're already busy. The form warns the client but still takes the enquiry.
 - **gallery**: put photos in `assets/img/` and add one line per photo (`src`, `title`, `look`, `alt`). The grid fits any number of photos.
+- **leadPopup**: the quick-enquiry pop-up (name, phone, location). It appears once, `delaySeconds` after the page opens. If the visitor closes it, it stays hidden for `snoozeDays`. Set `enabled: false` to turn it off. Pop-up leads go into the same sheet with the package "Quick enquiry (pop-up)" and a ref starting `LD-`.
 - **instagram**: profile link, shown under the gallery and in the footer.
 
 A package can be pre-selected from a link, e.g. `yoursite.com/?package=bridal-luxe`. This is handy for Instagram bio links.
