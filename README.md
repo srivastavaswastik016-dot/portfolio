@@ -5,7 +5,7 @@ Every booking enquiry is saved to a **Google Sheet** automatically, so you can f
 
 ```
 index.html            page content
-index.css             design (Bodoni Moda + Jost, ocean palette)
+index.css             design (Bodoni Moda headlines + Manrope text, ocean palette)
 script.js             CONFIG block at the top: prices, packages, photos, sheet URL
 assets/img/           photos
 google-sheet/Code.gs  script that writes enquiries into the Google Sheet
@@ -44,8 +44,8 @@ Everything is in the `CONFIG` block at the top of `script.js`:
 - **locations**: travel fee for each area (`null` means "quoted").
 - **addons**, **extraGuestRate**, **earlyStart** fee.
 - **bookedDates**: dates you're already busy. The form warns the client but still takes the enquiry.
-- **gallery**: put photos in `assets/img/` and set `src`. Frames without a photo show a tonal placeholder.
-- **instagram**: add your profile URL to show it in the footer.
+- **gallery**: put photos in `assets/img/` and add one line per photo (`src`, `title`, `look`, `alt`). The grid fits any number of photos.
+- **instagram**: profile link, shown under the gallery and in the footer.
 
 A package can be pre-selected from a link, e.g. `yoursite.com/?package=bridal-luxe`. This is handy for Instagram bio links.
 

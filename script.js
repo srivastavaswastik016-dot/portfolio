@@ -9,7 +9,7 @@ const CONFIG = {
   sheetEndpoint: "",
 
   whatsapp: "917428765482", // country code + number, no "+" or spaces
-  instagram: "",            // e.g. "https://instagram.com/yourhandle" (leave empty to hide)
+  instagram: "https://www.instagram.com/makeupartist_tanya028/", // leave empty to hide
 
   currency: "₹",
   extraGuestRate: 3000,     // each extra person on a bride/engagement package
@@ -65,16 +65,12 @@ const CONFIG = {
     { id: "nails",   name: "Nail paint & extensions", price: 800 },
   ],
 
-  // Portfolio. Put photos in assets/img/ and set `src`, e.g. "assets/img/bridal-1.jpg".
-  // Frames with no src show a tonal placeholder.
-  // size: a (large) · b · c · d · e · f — controls the magazine-style layout.
+  // Portfolio. Put photos in assets/img/ and list them here, best first.
+  // Add as many as you like; the grid lays them out automatically.
   gallery: [
-    { src: "", title: "The Winter Bride",  cat: "bridal",    size: "a", tone: ["#163a4f", "#9dbdb8"] },
-    { src: "", title: "Soft Gold",         cat: "party",     size: "b", tone: ["#2f5e6e", "#dce7e3"] },
-    { src: "", title: "Sea Glass Lids",    cat: "editorial", size: "c", tone: ["#0e2433", "#2f5e6e"] },
-    { src: "", title: "Low Bun, Fresh Florals", cat: "hair", size: "d", tone: ["#1d4a5c", "#c9d8d3"] },
-    { src: "", title: "Reception Red",     cat: "bridal",    size: "e", tone: ["#0b1d2a", "#5b8a8f"] },
-    { src: "", title: "Haldi Morning",     cat: "party",     size: "f", tone: ["#2f5e6e", "#f3f0e8"] },
+    { src: "assets/img/bridal-red.jpg",        title: "The Red Bride",   look: "Bridal",            alt: "Bride in a red velvet lehenga with a kundan passa, nath and red roses in her hair" },
+    { src: "assets/img/bridal-nauvari.jpg",    title: "Nauvari Bride",   look: "Maharashtrian bridal", alt: "Maharashtrian bride with a pearl mundavalya, nath and a warm coral eye" },
+    { src: "assets/img/glam-crystal-hair.jpg", title: "Crystal Pins",    look: "Party glam & hair", alt: "Side profile of a woman in a black dress, with soft glam makeup and crystal pins in a swept-back hairstyle" },
   ],
 };
 
@@ -93,8 +89,8 @@ function renderPackages() {
     <article class="pkg reveal" tabindex="0" role="button" data-pkg="${p.id}" aria-label="Book ${esc(p.name)}">
       <span class="pkg__no">${String(i + 1).padStart(2, "0")}</span>
       <h3 class="pkg__name">${esc(p.name)}${p.tag ? `<span class="pkg__tag">${esc(p.tag)}</span>` : ""}</h3>
-      <p class="pkg__price"><small>from</small>${money(p.price)}</p>
-      <p class="pkg__desc">${esc(p.desc)} <em>· ${esc(p.unit)}</em></p>
+      <p class="pkg__price"><small>from</small>${money(p.price)}<span class="pkg__unit">${esc(p.unit)}</span></p>
+      <p class="pkg__desc">${esc(p.desc)}</p>
       <ul class="pkg__incl">${p.includes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <span class="pkg__go">Book this →</span>
     </article>`).join("");
@@ -135,32 +131,31 @@ function choosePackage(id, scroll) {
 /* ---------- Render: gallery ---------- */
 function renderGallery() {
   const grid = $("#gallery");
-  grid.innerHTML = CONFIG.gallery.map((g, i) => {
-    const media = g.src
-      ? `<img src="${esc(g.src)}" alt="${esc(g.title)}" loading="lazy">`
-      : `<div class="plate__ph" style="background:linear-gradient(160deg, ${g.tone[0]}, ${g.tone[1]})"><span>${esc(g.title.split(" ").slice(-1)[0])}</span></div>`;
-    return `<button class="plate plate--${g.size} reveal" type="button" data-cat="${g.cat}" data-i="${i}">
-      ${media}<span class="plate__cap"><b>${esc(g.title)}</b><i>${esc(g.cat)}</i></span></button>`;
-  }).join("");
-
-  $$(".frame__filters button").forEach((btn) => btn.addEventListener("click", () => {
-    $$(".frame__filters button").forEach((b) => { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", b === btn); });
-    const f = btn.dataset.filter;
-    $$(".plate", grid).forEach((p) => p.classList.toggle("is-hidden", f !== "all" && p.dataset.cat !== f));
-  }));
+  grid.innerHTML = CONFIG.gallery.map((g, i) => `
+    <button class="plate reveal" type="button" data-i="${i}" aria-label="View larger: ${esc(g.title)}">
+      <span class="plate__media"><img src="${esc(g.src)}" alt="${esc(g.alt || g.title)}" loading="lazy"></span>
+      <span class="plate__cap"><b>${esc(g.title)}</b><i>${String(i + 1).padStart(2, "0")} · ${esc(g.look)}</i></span>
+    </button>`).join("");
 
   const lb = $("#lightbox");
   const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
   grid.addEventListener("click", (e) => {
     const p = e.target.closest(".plate"); if (!p) return;
     const g = CONFIG.gallery[p.dataset.i];
-    $("#lightboxMedia").innerHTML = p.querySelector("img, .plate__ph").outerHTML;
-    $("#lightboxCap").textContent = `${g.title} — ${g.cat}`;
+    $("#lightboxMedia").innerHTML = `<img src="${esc(g.src)}" alt="${esc(g.alt || g.title)}">`;
+    $("#lightboxCap").textContent = `${g.title} · ${g.look}`;
     lb.hidden = false; document.body.style.overflow = "hidden";
     $(".lightbox__close").focus();
   });
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.closest(".lightbox__close")) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) close(); });
+
+  if (CONFIG.instagram) {
+    const handle = "@" + CONFIG.instagram.replace(/\/+$/, "").split("/").pop();
+    const cta = $("#igCta");
+    cta.href = CONFIG.instagram; cta.hidden = false;
+    $("#igHandle").textContent = handle;
+  }
 }
 
 /* ---------- Estimate ---------- */
@@ -394,7 +389,7 @@ function wireChrome() {
   const io = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
   }), { threshold: 0.12 });
-  $$(".reveal, .kicker, .process__steps li, .artist__text > *, .faq details, .prep").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  $$(".reveal, .kicker, .process__steps li, .artist__text > *, .faq details, .prep, .frame__ig").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 
   $$("[data-wa]").forEach((a) => { a.href = waLink("Hi Tanya, I'd like to ask about makeup for an upcoming event."); a.target = "_blank"; a.rel = "noopener"; });
   if (CONFIG.instagram) $("#socialLinks").insertAdjacentHTML("afterbegin", `<a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>`);

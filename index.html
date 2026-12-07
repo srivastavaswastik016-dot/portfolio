@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0E2433">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
@@ -34,26 +34,26 @@
         <span id="season">Wedding Season</span>
       </div>
 
-      <h1 class="cover__title" aria-label="Tanya">
-        <span class="cover__word">T</span><span class="cover__word">a</span><span class="cover__word">n</span><span class="cover__word">y</span><span class="cover__word">a</span>
-      </h1>
+      <div class="cover__main">
+        <div class="cover__text">
+          <p class="cover__eyebrow">Makeup artist &amp; hairstylist</p>
+          <h1 class="cover__title">Tanya <em>Srivastava</em></h1>
+          <p class="cover__lead">Bridal, party and camera-ready makeup and hair. At your home, at your venue, or at the studio in Gaur City, Noida.</p>
 
-      <div class="cover__grid">
-        <p class="cover__line cover__line--lead">
-          <em>Makeup &amp; hair</em> for brides, guests, and the camera.
-        </p>
-        <ul class="cover__lines">
-          <li><b>The Bride</b> Soft, skin-first looks that last from pheras to the last photo</li>
-          <li><b>The Party</b> Glam for one, or the whole family</li>
-          <li><b>On Location</b> At your home, your venue, or the studio in Gaur City</li>
-        </ul>
-        <a class="cover__book" href="#reserve">
-          <span>Reserve your chair</span>
-          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
-        </a>
+          <div class="cover__actions">
+            <a class="cover__book" href="#reserve">
+              <span>Reserve your date</span>
+              <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <a class="cover__link" href="#frame">See her work</a>
+          </div>
+        </div>
+
+        <figure class="cover__photo">
+          <img src="assets/img/tanya.jpg" alt="Tanya Srivastava in a bronze embellished lehenga with antique gold jewellery" width="795" height="1170" fetchpriority="high">
+          <figcaption>On the cover <span>Tanya Srivastava</span></figcaption>
+        </figure>
       </div>
-
-      <div class="cover__tide" aria-hidden="true"></div>
     </section>
 
     <!-- ============ MARQUEE ============ -->
@@ -85,18 +85,16 @@
       <header class="kicker kicker--light">
         <span class="kicker__no">02</span>
         <h2 class="kicker__title">In <em>Frame</em></h2>
-        <p class="kicker__dek">Recent faces. Tap a frame to look closer.</p>
+        <p class="kicker__dek">Real brides and real clients, all done by Tanya. Tap a photo to see it larger.</p>
       </header>
 
-      <div class="frame__filters" role="tablist" aria-label="Filter portfolio">
-        <button class="is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button data-filter="bridal" role="tab" aria-selected="false">Bridal</button>
-        <button data-filter="party" role="tab" aria-selected="false">Party</button>
-        <button data-filter="editorial" role="tab" aria-selected="false">Editorial</button>
-        <button data-filter="hair" role="tab" aria-selected="false">Hair</button>
-      </div>
-
       <div class="frame__grid" id="gallery"><!-- filled by script.js --></div>
+
+      <a class="frame__ig" id="igCta" href="#" target="_blank" rel="noopener" hidden>
+        <span class="frame__ig-label">More looks on Instagram</span>
+        <span class="frame__ig-handle" id="igHandle"></span>
+        <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
     </section>
 
     <!-- ============ THE ARTIST ============ -->
@@ -108,7 +106,7 @@
 
       <div class="artist__body">
         <figure class="artist__portrait">
-          <img src="assets/img/tanya.jpg" alt="Portrait of Tanya Srivastava" width="396" height="528">
+          <img src="assets/img/tanya.jpg" alt="Portrait of Tanya Srivastava" width="795" height="1170" loading="lazy">
           <figcaption>Tanya Srivastava<br><span>Makeup artist &amp; hairstylist</span></figcaption>
         </figure>
 
