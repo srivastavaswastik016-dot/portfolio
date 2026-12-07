@@ -5,7 +5,7 @@ Every booking enquiry is saved to a **Google Sheet** automatically, so you can f
 
 ```
 index.html            page content
-index.css             design (Fraunces headlines + Manrope text, beige & olive palette)
+index.css             design (Manrope throughout, beige monochrome palette)
 script.js             CONFIG block at the top: prices, packages, photos, sheet URL
 assets/img/           photos
 google-sheet/Code.gs  script that writes enquiries into the Google Sheet
