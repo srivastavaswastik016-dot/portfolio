@@ -7,7 +7,7 @@ const CONFIG = {
   // Each field is the form's "entry.NNN" id for that question.
   googleForm: {
     action: "https://docs.google.com/forms/d/e/1FAIpQLSdUWTtwYAXVXaNvgi65BY9bgbBK3_28p-yvxoGde5HdSXcsJA/formResponse",
-    fields: { name: "", phone: "", location: "", eventDate: "", details: "" },
+    fields: { name: "entry.816720398", phone: "entry.1331125723", location: "entry.1830758726", eventDate: "entry.657768069", details: "entry.163721336" },
   },
 
   // Alternative: a Google Apps Script web-app URL (see google-sheet/Code.gs). Leave empty to use the form.

@@ -11,30 +11,22 @@ assets/img/           photos
 google-sheet/Code.gs  script that writes enquiries into the Google Sheet
 ```
 
-## 1. Connect the Google Sheet (about 5 minutes)
+## 1. Where enquiries go
 
-1. Use the "Tanya Srivastava · Booking Enquiries" sheet (its ID is already in `Code.gs`), or create a new one and set `SPREADSHEET_ID` to its ID.
-2. Go to **Extensions → Apps Script**. Delete what's there and paste in `google-sheet/Code.gs`.
-   - If you want an email for every enquiry, put your address in `NOTIFY_EMAIL`.
-3. Click **Deploy → New deployment**. Choose the type **Web app**, then set:
-   - *Execute as:* **Me**
-   - *Who has access:* **Anyone**
-   Click **Deploy**, allow the permissions, and copy the **Web app URL** (it ends in `/exec`).
-4. In `script.js`, paste the URL into `sheetEndpoint: "..."`.
-5. Send a test enquiry from the website. An **Enquiries** tab appears with this row:
+Every booking and every pop-up lead is sent to the Google Form **Tanya Booking**.
+The form saves each one as a row in the **Enquiries** tab of the
+"Tanya Srivastava · Booking Enquiries" spreadsheet:
 
-| Received | Ref | Name | Phone | Prefers | Event date | Ready by | Occasion | Package | People | Location | Address | Add-ons | Estimate | Notes | WhatsApp | **Status** | **Follow-up on** | **Quoted ₹** | **Remarks** |
+| Timestamp | Name | Phone | Location | Event Date | Booking Details | **Status** | **Follow-up on** | **Remarks** |
 
-The last four columns are for your follow-ups. **Status** is a colour-coded dropdown
-(New → Contacted → Quote sent → Advance paid → Completed / Not interested).
-A **Follow-up on** date turns red once it's due. The **WhatsApp** cell is a link that
-opens a chat with the client and a greeting already written.
+- **Booking Details** holds the reference number, package, occasion, people, ready-by time, add-ons, estimate and notes.
+- Pop-up leads have a reference starting `LD-` and the package "Quick enquiry (pop-up)".
+- **Status** is a dropdown. A new row is yellow until you set it. A **Follow-up on** date turns red once it's due.
 
-> If you edit `Code.gs` later, go to **Deploy → Manage deployments → Edit → Version: New version**.
-> The URL stays the same.
+The form's address and field IDs are in `googleForm` at the top of `script.js`. If you
+edit the form's questions, keep the five questions; renaming them is fine, deleting one changes its ID.
 
-Until the URL is set, the form still works: the client gets a WhatsApp message with
-all their details already filled in, and a copy is kept in their browser.
+`google-sheet/Code.gs` is an alternative (an Apps Script web app) and is not needed.
 
 ## 2. Make it yours
 
