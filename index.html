@@ -1,920 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Creative Director</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #0a0e12;
-            --bg-secondary: #111822;
-            --bg-card: #1a2332;
-            --text-primary: #e8edf4;
-            --text-secondary: #8a99b3;
-            --accent-gold: #d4af37;
-            --accent-cyan: #4dd9d9;
-            --accent-blue: #2d7a9f;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: 'DM Sans', sans-serif;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-        
-        /* Animated background */
-        .bg-gradient {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.3;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(77, 217, 217, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(45, 122, 159, 0.12) 0%, transparent 50%);
-            animation: bgFloat 20s ease-in-out infinite;
-        }
-        
-        @keyframes bgFloat {
-            0%, 100% { transform: scale(1) translate(0, 0); }
-            33% { transform: scale(1.1) translate(5%, -5%); }
-            66% { transform: scale(0.95) translate(-5%, 5%); }
-        }
-        
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: linear-gradient(180deg, rgba(10, 14, 18, 0.95) 0%, rgba(10, 14, 18, 0) 100%);
-            backdrop-filter: blur(10px);
-            animation: navSlide 1s ease-out;
-        }
-        
-        @keyframes navSlide {
-            from { transform: translateY(-100%); }
-            to { transform: translateY(0); }
-        }
-        
-        .logo {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.5rem;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--accent-gold);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 0 5%;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-content {
-            text-align: center;
-            z-index: 10;
-        }
-        
-        .hero-badge {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            background: rgba(77, 217, 217, 0.1);
-            border: 1px solid rgba(77, 217, 217, 0.3);
-            border-radius: 50px;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent-cyan);
-            margin-bottom: 2rem;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .hero h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.03em;
-            animation: fadeInUp 0.8s ease-out 0.4s both;
-        }
-        
-        .hero h1 .gradient-text {
-            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-gold) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: inline-block;
-        }
-        
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
-            animation: fadeInUp 0.8s ease-out 0.6s both;
-        }
-        
-        .cta-button {
-            display: inline-block;
-            padding: 1.2rem 3rem;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-            animation: fadeInUp 0.8s ease-out 0.8s both;
-        }
-        
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--accent-gold), var(--accent-cyan));
-            transition: left 0.4s ease;
-            z-index: -1;
-        }
-        
-        .cta-button:hover::before {
-            left: 0;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(77, 217, 217, 0.3);
-        }
-        
-        .scroll-indicator {
-            position: absolute;
-            bottom: 3rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-secondary);
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            animation: fadeInUp 0.8s ease-out 1s both;
-        }
-        
-        .scroll-line {
-            width: 1px;
-            height: 60px;
-            background: linear-gradient(180deg, var(--accent-cyan), transparent);
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes scrollPulse {
-            0%, 100% { opacity: 0.3; transform: translateY(0); }
-            50% { opacity: 1; transform: translateY(10px); }
-        }
-        
-        /* Section Styling */
-        section {
-            padding: 8rem 5%;
-            position: relative;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
-        
-        .section-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent-gold);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-        
-        .section-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-        
-        .section-subtitle {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 1rem auto 0;
-            font-size: 1.1rem;
-        }
-        
-        /* Portfolio Grid */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-        
-        .portfolio-item {
-            position: relative;
-            background: var(--bg-card);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.5s ease;
-            cursor: pointer;
-            border: 1px solid rgba(138, 153, 179, 0.1);
-        }
-        
-        .portfolio-item:hover {
-            transform: translateY(-10px);
-            border-color: rgba(77, 217, 217, 0.3);
-            box-shadow: 0 20px 60px rgba(77, 217, 217, 0.15);
-        }
-        
-        .portfolio-image {
-            width: 100%;
-            height: 350px;
-            background: linear-gradient(135deg, var(--bg-secondary), var(--accent-blue));
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .portfolio-image::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 150px;
-            height: 150px;
-            background: radial-gradient(circle, rgba(77, 217, 217, 0.3), transparent);
-            border-radius: 50%;
-            animation: pulse 3s ease-in-out infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; }
-        }
-        
-        .portfolio-info {
-            padding: 2rem;
-        }
-        
-        .portfolio-tag {
-            display: inline-block;
-            padding: 0.3rem 1rem;
-            background: rgba(77, 217, 217, 0.1);
-            border-radius: 50px;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--accent-cyan);
-            margin-bottom: 1rem;
-        }
-        
-        .portfolio-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.01em;
-        }
-        
-        .portfolio-description {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-        
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .about-image {
-            width: 100%;
-            height: 500px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--bg-secondary));
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .about-image::before {
-            content: '';
-            position: absolute;
-            top: 20%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent);
-            border-radius: 50%;
-        }
-        
-        .about-text h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1.3;
-        }
-        
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-        
-        .stat-item {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-family: 'Syne', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-        
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-        
-        /* Services */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-        
-        .service-card {
-            background: var(--bg-card);
-            padding: 3rem 2rem;
-            border-radius: 20px;
-            border: 1px solid rgba(138, 153, 179, 0.1);
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
-        }
-        
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(77, 217, 217, 0.2);
-            background: rgba(26, 35, 50, 0.8);
-        }
-        
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, rgba(77, 217, 217, 0.2), rgba(212, 175, 55, 0.2));
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        
-        .service-card h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        
-        .service-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-        
-        /* Contact Section */
-        .contact-container {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .contact-methods {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-        
-        .contact-method {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            padding: 2rem;
-            background: var(--bg-card);
-            border-radius: 15px;
-            border: 1px solid rgba(138, 153, 179, 0.1);
-            transition: all 0.3s ease;
-            min-width: 200px;
-        }
-        
-        .contact-method:hover {
-            border-color: rgba(77, 217, 217, 0.3);
-            transform: translateY(-5px);
-        }
-        
-        .contact-icon {
-            font-size: 2rem;
-        }
-        
-        .contact-method a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .contact-method a:hover {
-            color: var(--accent-cyan);
-        }
-        
-        /* Footer */
-        footer {
-            padding: 3rem 5%;
-            border-top: 1px solid rgba(138, 153, 179, 0.1);
-            text-align: center;
-            color: var(--text-secondary);
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 2rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-        
-        .social-links a {
-            color: var(--text-secondary);
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        
-        .social-links a:hover {
-            color: var(--accent-cyan);
-            transform: translateY(-3px);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-            
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-            
-            .stats {
-                grid-template-columns: 1fr;
-            }
-            
-            .hero h1 {
-                font-size: 3rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanya Srivastava — Makeup &amp; Hair · Noida</title>
+  <meta name="description" content="Tanya Srivastava, makeup artist and hairstylist in Noida and Delhi NCR. Bridal, party, engagement and editorial makeup at your venue, home or the studio. Book online.">
+  <meta name="theme-color" content="#0E2433">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <div class="bg-gradient"></div>
-    
-    <nav>
-        <div class="logo">PORTFOLIO</div>
-        <ul class="nav-links">
-            <li><a href="#work">Work</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+
+  <!-- ============ MASTHEAD BAR ============ -->
+  <header class="bar" id="top">
+    <a class="bar__mark" href="#top" aria-label="Back to top">T<span>S</span></a>
+    <nav class="bar__nav" aria-label="Primary">
+      <a href="#edit">The Edit</a>
+      <a href="#frame">In Frame</a>
+      <a href="#artist">The Artist</a>
+      <a href="#journal">Notes</a>
     </nav>
-    
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-badge">Creative Director & Designer</div>
-            <h1>
-                Crafting Digital<br>
-                <span class="gradient-text">Experiences</span>
-            </h1>
-            <p class="hero-subtitle">
-                Blending art, technology, and strategy to create immersive digital worlds 
-                that captivate and inspire.
-            </p>
-            <a href="#work" class="cta-button">View My Work →</a>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
+    <a class="bar__cta" href="#reserve">Reserve a date</a>
+  </header>
+
+  <main>
+    <!-- ============ COVER ============ -->
+    <section class="cover" aria-label="Cover">
+      <div class="cover__issue">
+        <span>Issue Nº 01</span>
+        <span>Noida · Delhi NCR</span>
+        <span id="season">Wedding Season</span>
+      </div>
+
+      <h1 class="cover__title" aria-label="Tanya">
+        <span class="cover__word">T</span><span class="cover__word">a</span><span class="cover__word">n</span><span class="cover__word">y</span><span class="cover__word">a</span>
+      </h1>
+
+      <div class="cover__grid">
+        <p class="cover__line cover__line--lead">
+          <em>Makeup &amp; hair</em> for brides, guests, and the camera.
+        </p>
+        <ul class="cover__lines">
+          <li><b>The Bride</b> Soft, skin-first looks that last from pheras to the last photo</li>
+          <li><b>The Party</b> Glam for one, or the whole family</li>
+          <li><b>On Location</b> At your home, your venue, or the studio in Gaur City</li>
+        </ul>
+        <a class="cover__book" href="#reserve">
+          <span>Reserve your chair</span>
+          <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h38M33 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
+        </a>
+      </div>
+
+      <div class="cover__tide" aria-hidden="true"></div>
     </section>
-    
-    <section id="work">
-        <div class="section-header">
-            <div class="section-tag">Portfolio</div>
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">
-                A curated selection of my latest work across branding, digital design, and creative direction.
-            </p>
-        </div>
-        
-        <div class="portfolio-grid">
-            <a href="https://drive.google.com/drive/folders/1QBV-c3HK--HzhF_m_P5w_Iviwe2vBqhE" target="_blank" class="portfolio-item" style="text-decoration: none; color: inherit;">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">Web3 / NFT</div>
-                    <h3 class="portfolio-title">Mythos Collection</h3>
-                    <p class="portfolio-description">
-                        Exclusive NFT collection featuring digital sculptures of ancient deities. 
-                        Art direction and 3D design for blockchain marketplace.
-                    </p>
-                </div>
-            </a>
-            
-            <div class="portfolio-item">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">Branding</div>
-                    <h3 class="portfolio-title">Luxe Cosmetics</h3>
-                    <p class="portfolio-description">
-                        Complete brand identity and packaging design for premium beauty brand. 
-                        From concept to market launch.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="portfolio-item">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">UX/UI Design</div>
-                    <h3 class="portfolio-title">FinTech Dashboard</h3>
-                    <p class="portfolio-description">
-                        Intuitive investment platform design with real-time analytics 
-                        and portfolio management features.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="portfolio-item">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">Digital Art</div>
-                    <h3 class="portfolio-title">Cyber Renaissance</h3>
-                    <p class="portfolio-description">
-                        Generative art series exploring the intersection of classical 
-                        aesthetics and futuristic technology.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="portfolio-item">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">Motion Design</div>
-                    <h3 class="portfolio-title">Brand Evolution</h3>
-                    <p class="portfolio-description">
-                        Animated brand identity system with dynamic logo variations 
-                        and motion graphics toolkit.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="portfolio-item">
-                <div class="portfolio-image"></div>
-                <div class="portfolio-info">
-                    <div class="portfolio-tag">Web Design</div>
-                    <h3 class="portfolio-title">Studio Portfolio</h3>
-                    <p class="portfolio-description">
-                        Award-winning portfolio website for architectural studio 
-                        featuring immersive project showcases.
-                    </p>
-                </div>
-            </div>
-        </div>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Bridal</span><i>✦</i><span>Engagement</span><i>✦</i><span>Reception</span><i>✦</i><span>Mehendi &amp; Haldi</span><i>✦</i><span>Party Glam</span><i>✦</i><span>Editorial</span><i>✦</i><span>Hairstyling</span><i>✦</i><span>Saree Draping</span><i>✦</i>
+        <span>Bridal</span><i>✦</i><span>Engagement</span><i>✦</i><span>Reception</span><i>✦</i><span>Mehendi &amp; Haldi</span><i>✦</i><span>Party Glam</span><i>✦</i><span>Editorial</span><i>✦</i><span>Hairstyling</span><i>✦</i><span>Saree Draping</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ THE EDIT / PACKAGES ============ -->
+    <section class="section edit" id="edit">
+      <header class="kicker">
+        <span class="kicker__no">01</span>
+        <h2 class="kicker__title">The <em>Edit</em></h2>
+        <p class="kicker__dek">Six ways to sit in the chair. Every price is a starting point. The final quote depends on your date, the location and how many people are getting ready.</p>
+      </header>
+
+      <div class="edit__list" id="packageList"><!-- filled by script.js --></div>
+
+      <aside class="edit__addons">
+        <h3>Add-ons</h3>
+        <ul id="addonList"><!-- filled by script.js --></ul>
+      </aside>
     </section>
-    
-    <section id="about">
-        <div class="section-header">
-            <div class="section-tag">About Me</div>
-            <h2 class="section-title">Creative Vision Meets<br>Technical Excellence</h2>
-        </div>
-        
-        <div class="about-content">
-            <div class="about-image"></div>
-            <div class="about-text">
-                <h3>Pushing boundaries at the intersection of art and technology</h3>
-                <p>
-                    With over a decade of experience in digital design and creative direction, 
-                    I've had the privilege of working with forward-thinking brands and ambitious 
-                    startups to bring their visions to life.
-                </p>
-                <p>
-                    My approach combines meticulous attention to detail with bold creative thinking, 
-                    ensuring every project not only meets expectations but exceeds them. From Web3 
-                    experiences to luxury branding, I thrive on challenges that push the boundaries 
-                    of what's possible.
-                </p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number">150+</span>
-                        <span class="stat-label">Projects</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">50+</span>
-                        <span class="stat-label">Clients</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">12</span>
-                        <span class="stat-label">Awards</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+    <!-- ============ IN FRAME / PORTFOLIO ============ -->
+    <section class="section frame" id="frame">
+      <header class="kicker kicker--light">
+        <span class="kicker__no">02</span>
+        <h2 class="kicker__title">In <em>Frame</em></h2>
+        <p class="kicker__dek">Recent faces. Tap a frame to look closer.</p>
+      </header>
+
+      <div class="frame__filters" role="tablist" aria-label="Filter portfolio">
+        <button class="is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button data-filter="bridal" role="tab" aria-selected="false">Bridal</button>
+        <button data-filter="party" role="tab" aria-selected="false">Party</button>
+        <button data-filter="editorial" role="tab" aria-selected="false">Editorial</button>
+        <button data-filter="hair" role="tab" aria-selected="false">Hair</button>
+      </div>
+
+      <div class="frame__grid" id="gallery"><!-- filled by script.js --></div>
     </section>
-    
-    <section id="services">
-        <div class="section-header">
-            <div class="section-tag">Services</div>
-            <h2 class="section-title">What I Do</h2>
-            <p class="section-subtitle">
-                Comprehensive creative solutions tailored to your unique needs and vision.
-            </p>
+
+    <!-- ============ THE ARTIST ============ -->
+    <section class="section artist" id="artist">
+      <header class="kicker">
+        <span class="kicker__no">03</span>
+        <h2 class="kicker__title">The <em>Artist</em></h2>
+      </header>
+
+      <div class="artist__body">
+        <figure class="artist__portrait">
+          <img src="assets/img/tanya.jpg" alt="Portrait of Tanya Srivastava" width="396" height="528">
+          <figcaption>Tanya Srivastava<br><span>Makeup artist &amp; hairstylist</span></figcaption>
+        </figure>
+
+        <div class="artist__text">
+          <p class="dropcap">Tanya Srivastava is a freelance makeup artist and hairstylist based in Gaur City, Noida. She does makeup and hair for weddings, events and photoshoots. Each look is built around the person in the chair, using current techniques and products she knows well.</p>
+          <p>Most of her clients come through referrals. She is known for being on time, staying calm on busy wedding mornings, and giving every guest the same care as the bride.</p>
+
+          <blockquote class="pull">“A look should feel like you on your best day.”</blockquote>
+
+          <dl class="artist__facts">
+            <div><dt>Based in</dt><dd>Gaur City 2, Noida</dd></div>
+            <div><dt>Travels to</dt><dd>Noida, Greater Noida, Delhi NCR &amp; outstation</dd></div>
+            <div><dt>Speaks</dt><dd>English · Hindi</dd></div>
+            <div><dt>Known for</dt><dd>Time management, product knowledge, clear communication</dd></div>
+          </dl>
         </div>
-        
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">✦</div>
-                <h4>Brand Identity</h4>
-                <p>
-                    Strategic brand development, visual identity systems, and comprehensive 
-                    brand guidelines that establish market presence.
-                </p>
-            </div>
-            
-            <div class="service-card">
-                <div class="service-icon">◆</div>
-                <h4>UI/UX Design</h4>
-                <p>
-                    User-centered interface design with seamless experiences across web and 
-                    mobile platforms, backed by research and testing.
-                </p>
-            </div>
-            
-            <div class="service-card">
-                <div class="service-icon">◈</div>
-                <h4>Web3 & NFTs</h4>
-                <p>
-                    Digital art direction for blockchain projects, NFT collections, and 
-                    immersive metaverse experiences.
-                </p>
-            </div>
-            
-            <div class="service-card">
-                <div class="service-icon">◇</div>
-                <h4>Motion Graphics</h4>
-                <p>
-                    Dynamic animations, explainer videos, and motion design systems that 
-                    bring brands to life with movement.
-                </p>
-            </div>
-            
-            <div class="service-card">
-                <div class="service-icon">◉</div>
-                <h4>Creative Direction</h4>
-                <p>
-                    End-to-end creative leadership for campaigns, product launches, and 
-                    brand transformations.
-                </p>
-            </div>
-            
-            <div class="service-card">
-                <div class="service-icon">◎</div>
-                <h4>3D Design</h4>
-                <p>
-                    Photorealistic renders, product visualization, and sculptural digital 
-                    artwork for premium presentations.
-                </p>
-            </div>
-        </div>
+      </div>
     </section>
-    
-    <section id="contact">
-        <div class="contact-container">
-            <div class="section-header">
-                <div class="section-tag">Get In Touch</div>
-                <h2 class="section-title">Let's Create Something<br>Extraordinary</h2>
-                <p class="section-subtitle">
-                    Ready to bring your vision to life? I'm always excited to discuss new projects 
-                    and creative opportunities.
-                </p>
-            </div>
-            
-            <div class="contact-methods">
-                <div class="contact-method">
-                    <div class="contact-icon">✉</div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Email</div>
-                        <a href="mailto:hello@portfolio.com">hello@portfolio.com</a>
-                    </div>
-                </div>
-                
-                <div class="contact-method">
-                    <div class="contact-icon">☎</div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Phone</div>
-                        <a href="tel:+1234567890">+1 (234) 567-890</a>
-                    </div>
-                </div>
-                
-                <div class="contact-method">
-                    <div class="contact-icon">◈</div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Location</div>
-                        <span style="color: var(--text-primary);">New York, USA</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" aria-labelledby="processTitle">
+      <h2 class="process__title" id="processTitle">From enquiry <em>to</em> the last photo</h2>
+      <ol class="process__steps">
+        <li><span>i.</span><h3>Enquire</h3><p>Send the form below. It takes about a minute, and your request goes straight to Tanya.</p></li>
+        <li><span>ii.</span><h3>Consult</h3><p>A call or WhatsApp chat about your outfit, skin, references and timings.</p></li>
+        <li><span>iii.</span><h3>Confirm</h3><p>Your date is held once the quote is agreed and a token advance is paid.</p></li>
+        <li><span>iv.</span><h3>The day</h3><p>Tanya arrives early with a sanitised kit and stays on schedule.</p></li>
+      </ol>
     </section>
-    
-    <footer>
-        <div class="social-links">
-            <a href="#" aria-label="Behance">Be</a>
-            <a href="#" aria-label="Dribbble">Db</a>
-            <a href="#" aria-label="Instagram">In</a>
-            <a href="#" aria-label="LinkedIn">Li</a>
-            <a href="#" aria-label="Twitter">Tw</a>
+
+    <!-- ============ RESERVE / BOOKING ============ -->
+    <section class="section reserve" id="reserve">
+      <header class="kicker kicker--light">
+        <span class="kicker__no">04</span>
+        <h2 class="kicker__title">Reserve <em>a date</em></h2>
+        <p class="kicker__dek">Tell us the when, the where and the who. You will get a reply within a day on WhatsApp or by phone.</p>
+      </header>
+
+      <div class="reserve__layout">
+        <form class="form" id="bookingForm" novalidate>
+          <!-- honeypot: bots fill this, humans never see it -->
+          <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <fieldset>
+            <legend><span>I.</span> The occasion</legend>
+
+            <div class="field field--full">
+              <span class="field__label" id="pkgLabel">Package</span>
+              <div class="chips" id="packageChips" role="radiogroup" aria-labelledby="pkgLabel"><!-- filled by script.js --></div>
+              <p class="field__error" data-for="package"></p>
+            </div>
+
+            <div class="field">
+              <label for="occasion">Occasion</label>
+              <select id="occasion" name="occasion">
+                <option>Wedding</option>
+                <option>Engagement / Roka</option>
+                <option>Reception</option>
+                <option>Mehendi / Haldi / Sangeet</option>
+                <option>Party / Festive</option>
+                <option>Photoshoot</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="people">Number of people</label>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label="Fewer people">−</button>
+                <input id="people" name="people" type="number" min="1" max="30" value="1" inputmode="numeric" required>
+                <button type="button" data-step="1" aria-label="More people">+</button>
+              </div>
+              <p class="field__hint" id="peopleHint">Including the bride or main client</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>II.</span> When</legend>
+            <div class="field">
+              <label for="date">Event date</label>
+              <input id="date" name="date" type="date" required>
+              <p class="field__error" data-for="date"></p>
+            </div>
+            <div class="field">
+              <label for="readyBy">Ready by</label>
+              <input id="readyBy" name="readyBy" type="time" value="17:00">
+              <p class="field__hint">The time everyone needs to be fully ready</p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>III.</span> Where</legend>
+            <div class="field field--full">
+              <span class="field__label" id="locLabel">Location</span>
+              <div class="chips chips--loc" id="locationChips" role="radiogroup" aria-labelledby="locLabel"><!-- filled by script.js --></div>
+            </div>
+            <div class="field field--full" id="addressField">
+              <label for="address">Venue / address</label>
+              <input id="address" name="address" type="text" placeholder="Hotel, banquet or home address with landmark" autocomplete="street-address">
+              <p class="field__error" data-for="address"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span>IV.</span> Who</legend>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+              <p class="field__error" data-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <div class="phone">
+                <span>+91</span>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98XXXXXXXX" required>
+              </div>
+              <p class="field__error" data-for="phone"></p>
+            </div>
+
+            <div class="field field--full">
+              <span class="field__label">Add-ons <small>(optional)</small></span>
+              <div class="checks" id="addonChecks"><!-- filled by script.js --></div>
+            </div>
+
+            <div class="field field--full">
+              <label for="notes">Anything else? <small>(optional)</small></label>
+              <textarea id="notes" name="notes" rows="3" placeholder="Outfit colours, skin concerns, a reference look, or a second event date"></textarea>
+            </div>
+
+            <div class="field field--full">
+              <span class="field__label">Best way to reach you</span>
+              <div class="toggle">
+                <label><input type="radio" name="contactPref" value="WhatsApp" checked><span>WhatsApp</span></label>
+                <label><input type="radio" name="contactPref" value="Call"><span>Call</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="form__submit" type="submit">
+            <span class="form__submit-text">Send enquiry</span>
+            <span class="form__spinner" aria-hidden="true"></span>
+          </button>
+          <p class="form__fine">Sending this only places an enquiry. Your date is confirmed once we speak and you pay the advance.</p>
+        </form>
+
+        <!-- live estimate, styled like a magazine price card -->
+        <aside class="ticket" aria-live="polite">
+          <p class="ticket__head">Your estimate</p>
+          <p class="ticket__pkg" id="estPkg">Choose a package</p>
+          <dl class="ticket__rows" id="estRows"></dl>
+          <div class="ticket__total">
+            <span>From</span>
+            <strong id="estTotal">—</strong>
+          </div>
+          <p class="ticket__note">An estimate only. Tanya confirms the final quote personally.</p>
+          <div class="ticket__date" id="estDate" hidden></div>
+        </aside>
+      </div>
+
+      <!-- confirmation -->
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <p class="sent__eyebrow">Enquiry received</p>
+        <h3 class="sent__title">Thank you, <em id="sentName">love</em>.</h3>
+        <p class="sent__body">Your reference is <b id="sentRef">—</b>. Tanya will reach you within a day. Want a faster reply? Send the details on WhatsApp now.</p>
+        <div class="sent__actions">
+          <a class="btn btn--solid" id="sentWa" href="#" target="_blank" rel="noopener">Continue on WhatsApp</a>
+          <button class="btn btn--ghost" type="button" id="sentAgain">Book another date</button>
         </div>
-        <p>&copy; 2026 Portfolio. All rights reserved.</p>
-    </footer>
-    
-    <script>
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-        
-        // Parallax effect on scroll
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const bgGradient = document.querySelector('.bg-gradient');
-            if (bgGradient) {
-                bgGradient.style.transform = `translateY(${scrolled * 0.3}px)`;
-            }
-        });
-        
-        // Portfolio item hover effects
-        const portfolioItems = document.querySelectorAll('.portfolio-item');
-        portfolioItems.forEach(item => {
-            item.addEventListener('mouseenter', function() {
-                this.style.zIndex = '10';
-            });
-            item.addEventListener('mouseleave', function() {
-                this.style.zIndex = '1';
-            });
-        });
-    </script>
+      </div>
+    </section>
+
+    <!-- ============ NOTES / PREP + FAQ ============ -->
+    <section class="section journal" id="journal">
+      <header class="kicker">
+        <span class="kicker__no">05</span>
+        <h2 class="kicker__title">Notes <em>before the chair</em></h2>
+      </header>
+
+      <div class="journal__cols">
+        <article class="prep">
+          <h3>The week before</h3>
+          <ol>
+            <li><b>Seven days out.</b> Stop trying new facials, peels or products. Keep your routine the same.</li>
+            <li><b>Two days out.</b> Do threading and waxing now so the skin can calm down.</li>
+            <li><b>The night before.</b> Wash your hair with shampoo only, no oil or conditioner at the roots. Use a light moisturiser and get some sleep.</li>
+            <li><b>The morning of.</b> Come with a clean face, wear a front-open top, and eat something before you start.</li>
+          </ol>
+        </article>
+
+        <div class="faq" id="faq">
+          <details>
+            <summary>How far ahead should I book?</summary>
+            <p>For weddings, book 2–3 months ahead. November to February and auspicious muhurat dates fill up first. Party bookings can often be done within a week.</p>
+          </details>
+          <details>
+            <summary>Do you travel to the venue?</summary>
+            <p>Yes. Gaur City and nearby areas have no travel fee. Other parts of Noida, Greater Noida and Delhi NCR have a small travel charge, shown in your estimate. Outstation weddings are quoted separately.</p>
+          </details>
+          <details>
+            <summary>Is a trial included?</summary>
+            <p>You can add a bridal trial when you book. If you go ahead with a bridal package, the trial fee is adjusted against it.</p>
+          </details>
+          <details>
+            <summary>What products do you use?</summary>
+            <p>Professional, long-wear products picked for your skin type and the lighting. HD and airbrush finishes are available. If you have allergies, tell us when you enquire.</p>
+          </details>
+          <details>
+            <summary>How is my date confirmed?</summary>
+            <p>Once the look and quote are agreed, a token advance holds your date. The rest is paid on the day.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ COLOPHON ============ -->
+  <footer class="colophon">
+    <div class="colophon__big">Tanya <em>Srivastava</em></div>
+    <div class="colophon__cols">
+      <div>
+        <h4>Studio</h4>
+        <p>Gaur City 2, Greater Noida West<br>Uttar Pradesh</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+917428765482">+91 74287 65482</a><br><a href="mailto:tanyasrivastava067@gmail.com">tanyasrivastava067@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p id="socialLinks"><a href="#" data-wa>WhatsApp</a></p>
+      </div>
+    </div>
+    <p class="colophon__fine">© <span id="year"></span> Tanya Srivastava · Makeup &amp; Hair</p>
+  </footer>
+
+  <!-- floating WhatsApp -->
+  <a class="wa" href="#" data-wa target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.1 19.7L3 29l6.5-1.8A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.6-.3Z"/></svg>
+  </a>
+
+  <!-- mobile sticky CTA -->
+  <a class="sticky-cta" href="#reserve">Reserve a date</a>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" type="button" aria-label="Close">×</button>
+    <figure>
+      <div class="lightbox__media" id="lightboxMedia"></div>
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
